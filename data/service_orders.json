@@ -1,0 +1,42 @@
+[
+  {
+    "service_order_id": 1008,
+    "vehicle_id": 103,
+    "dealer_id": 202,
+    "service_date": "2026-06-15",
+    "service_type": "AC Repair",
+    "status": "Completed",
+    "amount": 999.99,
+    "updated_at": "2026-06-14 12:00:00"
+  },
+  {
+    "service_order_id": 1009,
+    "vehicle_id": 104,
+    "dealer_id": 203,
+    "service_date": "2026-06-16",
+    "service_type": "Wheel Alignment",
+    "status": "Completed",
+    "amount": 160.00,
+    "updated_at": "2026-06-18 11:00:00"
+  },
+  {
+    "service_order_id": 1010,
+    "vehicle_id": 105,
+    "dealer_id": 201,
+    "service_date": "2026-06-19",
+    "service_type": "Battery Check",
+    "status": "Pending",
+    "amount": 75.00,
+    "updated_at": "2026-06-19 09:00:00"
+  },
+  {
+    "service_order_id": 1004,
+    "vehicle_id": 104,
+    "dealer_id": 203,
+    "service_date": "2026-06-07",
+    "service_type": "Brake Inspection",
+    "status": "Completed",
+    "amount": 125.00,
+    "updated_at": "2026-06-17 10:00:00"
+  }
+]

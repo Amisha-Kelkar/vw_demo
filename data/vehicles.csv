@@ -1,0 +1,6 @@
+vehicle_id,customer_id,vin,make,model,model_year,created_at
+101,1,VIN001,VW,Atlas,2022,2025-01-10 09:15:00
+102,1,VIN002,VW,Jetta,2021,2025-01-10 09:20:00
+103,2,VIN003,Audi,Q5,2023,2025-01-12 10:45:00
+104,3,VIN004,VW,Passat,2020,2025-01-15 14:30:00
+105,4,VIN005,VW,Tiguan,2024,2025-02-01 11:15:00

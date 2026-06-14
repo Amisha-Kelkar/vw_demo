@@ -1,0 +1,8 @@
+service_order_id,vehicle_id,dealer_id,service_date,service_type,status,amount,updated_at
+1001,101,201,2026-06-01,Oil Change,Completed,120.50,2026-06-01 10:00:00
+1002,102,201,2026-06-03,Tire Rotation,Completed,85.00,2026-06-03 11:30:00
+1003,103,202,2026-06-05,Battery Replacement,Completed,250.75,2026-06-05 13:15:00
+1004,104,203,2026-06-07,Brake Inspection,Completed,110.00,2026-06-08 10:00:00
+1005,105,201,2026-06-10,Transmission Check,Completed,400.00,2026-06-10 15:00:00
+1006,101,201,2026-06-12,Software Update,Completed,0.00,2026-06-12 16:20:00
+1007,102,201,2026-06-14,Engine Diagnostics,Pending,180.00,2026-06-14 09:30:00
