@@ -8,10 +8,7 @@ from sqlalchemy import create_engine, text
 from sqlalchemy.engine import URL
 
 
-# --------------------------------------------------
 # 1. Database connection
-# --------------------------------------------------
-
 DB_USER = "root"
 DB_HOST = "localhost"
 DB_PORT = 3306
@@ -31,9 +28,7 @@ db_url = URL.create(
 engine = create_engine(db_url)
 
 
-# --------------------------------------------------
 # 2. Extract from JSON
-# --------------------------------------------------
 
 file_path = "data/service_orders.json"
 
@@ -46,9 +41,7 @@ print("Extracted JSON successfully.")
 print("Raw rows:", len(df))
 
 
-# --------------------------------------------------
 # 3. Light cleaning and validation
-# --------------------------------------------------
 
 expected_columns = [
     "service_order_id",
@@ -106,9 +99,7 @@ df = df.drop_duplicates(subset=["service_order_id"], keep="last")
 print("After cleaning rows:", len(df))
 
 
-# --------------------------------------------------
 # 4. Add metadata
-# --------------------------------------------------
 
 batch_id = str(uuid.uuid4())
 load_time = datetime.now()
@@ -121,9 +112,7 @@ df["loaded_at_pipeline"] = load_time
 print("Batch ID:", batch_id)
 
 
-# --------------------------------------------------
 # 5. Load into staging table
-# --------------------------------------------------
 
 with engine.begin() as conn:
     conn.execute(text("TRUNCATE TABLE stg_service_orders;"))
@@ -138,9 +127,7 @@ df.to_sql(
 print("Loaded JSON data into staging table.")
 
 
-# --------------------------------------------------
 # 6. SQL transform from staging to final
-# --------------------------------------------------
 
 update_sql = """
 UPDATE service_orders final

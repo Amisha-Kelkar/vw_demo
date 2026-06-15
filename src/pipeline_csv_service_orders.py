@@ -7,9 +7,7 @@ from sqlalchemy import create_engine, text
 from sqlalchemy.engine import URL
 
 
-# --------------------------------------------------
-# 1. Database connection
-# --------------------------------------------------
+# 1.Database connection
 
 DB_USER = "root"
 DB_HOST = "localhost"
@@ -30,9 +28,7 @@ db_url = URL.create(
 engine = create_engine(db_url)
 
 
-# --------------------------------------------------
-# 2. Extract from CSV
-# --------------------------------------------------
+# 2.Extract from CSV
 
 file_path = "data/service_orders.csv"
 
@@ -42,9 +38,7 @@ print("Extracted CSV successfully.")
 print("Raw rows:", len(df))
 
 
-# --------------------------------------------------
-# 3. Light cleaning and validation
-# --------------------------------------------------
+# 3.Light cleaning and validation
 
 expected_columns = [
     "service_order_id",
@@ -100,10 +94,7 @@ df = df.sort_values("updated_at")
 df = df.drop_duplicates(subset=["service_order_id"], keep="last")
 
 
-# --------------------------------------------------
 # 4. Add metadata columns
-# --------------------------------------------------
-
 batch_id = str(uuid.uuid4())
 load_time = datetime.now()
 
@@ -116,9 +107,7 @@ print("After cleaning rows:", len(df))
 print("Batch ID:", batch_id)
 
 
-# --------------------------------------------------
 # 5. Load into staging table
-# --------------------------------------------------
 
 with engine.begin() as conn:
     conn.execute(text("TRUNCATE TABLE stg_service_orders;"))
@@ -133,9 +122,7 @@ df.to_sql(
 print("Loaded data into staging table.")
 
 
-# --------------------------------------------------
 # 6. SQL transform from staging to final
-# --------------------------------------------------
 # Step 1: update existing records if source record is newer
 # Step 2: insert brand-new records
 

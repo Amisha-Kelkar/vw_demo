@@ -8,9 +8,7 @@ from sqlalchemy import create_engine, text
 from sqlalchemy.engine import URL
 import hashlib
 
-# --------------------------------------------------
-# 1. Database connection
-# --------------------------------------------------
+# 1.Database connection
 
 DB_USER = "root"
 DB_HOST = "localhost"
@@ -30,10 +28,7 @@ db_url = URL.create(
 
 engine = create_engine(db_url)
 
-
-# --------------------------------------------------
-# 2. Extract from API
-# --------------------------------------------------
+# 2.Extract from API
 
 api_url = "https://api.nhtsa.gov/recalls/recallsByVehicle"
 
@@ -60,9 +55,7 @@ print("Raw rows:", len(df))
 print("Columns:", list(df.columns))
 
 
-# --------------------------------------------------
-# 3. Light cleaning and validation
-# --------------------------------------------------
+# 3.Light cleaning and validation
 
 # Rename API columns into cleaner database-style names.
 rename_map = {
@@ -137,10 +130,7 @@ df["row_hash"] = (
 print("After cleaning rows:", len(df))
 
 
-# --------------------------------------------------
-# 4. Add metadata
-# --------------------------------------------------
-
+# 4.Add metadata
 batch_id = str(uuid.uuid4())
 load_time = datetime.now()
 
@@ -171,10 +161,7 @@ df = df[stage_columns]
 print("Batch ID:", batch_id)
 
 
-# --------------------------------------------------
-# 5. Load to staging
-# --------------------------------------------------
-
+# 5.Load to staging 
 with engine.begin() as conn:
     conn.execute(text("TRUNCATE TABLE stg_vehicle_recalls;"))
 
@@ -188,9 +175,7 @@ df.to_sql(
 print("Loaded data into stg_vehicle_recalls.")
 
 
-# --------------------------------------------------
-# 6. Load from staging to final
-# --------------------------------------------------
+# 6.Load from staging to final
 #changes are updated using the row_hash column
 # New recall_id values are inserted.
 # Existing recall_id values are left unchanged.
